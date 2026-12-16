@@ -1,0 +1,78 @@
+# Qprop vortex benchmark; original workload parameters.
+
+[run]
+name = "vortex-tulsky-h"
+workdir = "work/vortex"
+
+[grid]
+atom = "H"
+rmax = 452.0
+Nr = 2260
+lmax = 14
+m = 0
+
+[numerics]
+radial_discretization = "qprop-numerov"
+propagator = "cn-bicgstab"
+bicgstab_tol = 1e-10
+bicgstab_maxiter = 200
+bicgstab_sync_batch_K = 1
+dtype = "complex128"
+
+[absorber]
+R_im = 302.0
+W_im = 150.0
+V_im_max = 100.0
+
+[surface]
+rl = 300.0
+cutoff_Rco = 25.0
+cutoff_smoothing = "qprop-linear"
+
+[laser]
+omega = 0.114
+field = 0.037759502115361644
+Ndur = 6
+envelope = "sin2"
+polarisation = "elliptical"
+ellipticity = 1.0
+helicity = -1
+delay = -6.005552622629579
+pulse_window = "composite"
+
+[laser.2]
+envelope = "sin2"
+wavelength = "239.80711894736842"
+intensity = "0.0014257800000000002 au"
+n_cycles = 10
+ellipticity = 1.0
+helicity = 1
+
+[ground]
+ground_state_method = "eigensolver"
+cn_cuda_graph = "off"
+progress_every = 500
+
+[propagate]
+dt = 0.05
+propagation_precision = "c128"
+cn_cuda_graph = "step"
+progress_every = 500
+
+[tsurff]
+enabled = false
+k_min = 0.01
+k_max = 1.0
+k_N = 500
+k_scheme = "qprop-scheme1"
+theta_N = 1
+phi_N = 120
+phi_scheme = "endpoint-inclusive"
+
+[isurfv]
+tau_p = 661.6939635357677
+rmax = 1052.0
+Nr = 5260
+isurfv_imag_width_factor = 5.0
+
+[pmd]

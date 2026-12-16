@@ -1,0 +1,70 @@
+# Truncated t-SURFF+i-SURFV; numerical rationale and limitations: design.json.
+[run]
+name = "longwave-production"
+workdir = "../hasta/campaign/longwave/production"
+
+[grid]
+atom = "H"
+rmax = 3400.0
+Nr = 34000
+lmax = 149
+m = 0
+
+[potential]
+initial_state = "1s"
+
+[numerics]
+radial_discretization = "qprop-numerov"
+propagator = "cn-bicgstab"
+bicgstab_tol = 1e-11
+bicgstab_maxiter = 200
+bicgstab_sync_batch_K = 1
+dtype = "complex128"
+
+[absorber]
+R_im = 3250.0
+W_im = 150.0
+V_im_max = 100.0
+
+[surface]
+rl = 3200.0
+cutoff_Rco = 1440.0
+cutoff_smoothing = "qprop-linear"
+
+[laser]
+omega = 0.0228
+field = 0.0534
+Ndur = 6
+envelope = "sin2"
+
+[ground]
+ground_state_method = "eigensolver"
+cn_cuda_graph = "off"
+progress_every = 500
+
+[propagate]
+dt = 0.04999908732019469
+t_final = 1653.4698176788384
+propagation_precision = "c128"
+cn_cuda_graph = "step"
+progress_every = 500
+
+[tsurff]
+enabled = true
+k_min = 0.004
+k_max = 1.6989999999999998
+k_N = 1696
+k_scheme = "linspace"
+t_max = 1653.4698176788384
+apply_half_hanning = false
+theta_N = 301
+
+[isurfv]
+tau_p = 1653.4698176788384
+rmax = 4000.0
+Nr = 40000
+isurfv_imag_width_factor = 5.0
+isurfv_energy_chunk_size = 1
+
+[pmd]
+theta_N = 301

@@ -1,0 +1,49 @@
+# Propagation timing workload; not a spectrum-convergence claim.
+[run]
+name = "attoclock_lmax24"
+workdir = "work/lmax_scaling_plot/attoclock_lmax24"
+
+[grid]
+atom = "H"
+rmax = 254.0
+Nr = 1270
+lmax = 24
+m = 0
+
+[numerics]
+radial_discretization = "qprop-numerov"
+propagator = "cn-bicgstab"
+bicgstab_tol = 1e-10
+bicgstab_maxiter = 200
+bicgstab_sync_batch_K = 1
+dtype = "complex128"
+
+[absorber]
+R_im = 104.0
+W_im = 150.0
+V_im_max = 100.0
+
+[surface]
+cutoff_Rco = 25.0
+cutoff_smoothing = "qprop-linear"
+
+[laser]
+omega = 0.114
+field = 0.07551900423072329
+Ndur = 2
+envelope = "sin2"
+polarisation = "elliptical"
+ellipticity = 1.0
+helicity = -1
+
+[ground]
+ground_state_method = "eigensolver"
+cn_cuda_graph = "off"
+progress_every = 500
+
+[propagate]
+dt = 0.05
+propagation_precision = "c128"
+cn_cuda_graph = "step"
+progress_every = 2000
+t_final = 110.25

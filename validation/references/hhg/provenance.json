@@ -1,0 +1,26 @@
+{
+  "case": "hhg",
+  "kind": "hhg",
+  "method": null,
+  "observable": "dipole acceleration time series (-d^2<s1>/dt^2, -d^2<s2>/dt^2), columns 5/6 of real_prop_obser.dat",
+  "n_samples": 1103,
+  "t_range": [
+    0.0,
+    1102.0
+  ],
+  "source_description": "Qprop v3.2 official example suite, src/hhg case, do_all.sh full pipeline (imag_prop+real_prop), local CPU run archived 2026-06-17.",
+  "source_files": [
+    {
+      "basename": "real_prop_obser.dat",
+      "sha256": "3bd1a9582181d3324cffc259e0d837ce8642289c64a046448fb5eeb67e449727",
+      "bytes": 156683
+    }
+  ],
+  "params": {
+    "omega-1": "0.057",
+    "omega-2": "0.057",
+    "num-cycles-2": "10.0",
+    "max-electric-field-2-x": "0.0534"
+  },
+  "note": "Dipole-acceleration time series (columns 5/6 of real_prop_obser.dat); spectrum recomputed at compare time with the identical sin^2-window+rfft pipeline as Qprop's plot_hhg.py, applied to both sides on this same time grid."
+}

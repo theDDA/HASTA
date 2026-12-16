@@ -1,0 +1,101 @@
+# Ar 3p BEOTC: 1300/650 nm, 1e14 W/cm2 per colour; m=-1,+1 summed incoherently.
+# Shared flat-top envelope: 2+8+2 fundamental cycles.
+
+[run]
+name = "beotc-ar"
+workdir = "work/beotc"
+m_sectors = [-1, 1]
+
+[grid]
+atom = "Ar"
+rmax = 600
+Nr = 6000
+lmax = 250
+
+[potential]
+initial_state = "3p"
+
+[numerics]
+radial_discretization = "qprop-numerov"
+propagator = "cn-bicgstab"
+bicgstab_tol = 1e-6
+bicgstab_maxiter = 200
+bicgstab_sync_batch_K = 1
+dtype = "complex128"
+
+[absorber]
+R_im = 450
+W_im = 150.0
+V_im_max = 100.0
+
+[surface]
+rl = 400
+cutoff_Rco = 100
+cutoff_smoothing = "cosine"
+
+[laser]
+wavelength = "1300 nm"
+intensity = "1e14 W/cm2"
+Ndur = 12
+envelope = "flat-top-sin2"
+ramp_cycles = 2
+cep = 1.5707963267948966
+polarisation = "elliptical"
+ellipticity = 1
+helicity = 1
+delay = 0.0
+laser_start_tl = 0.0
+
+[laser.2]
+wavelength = "650 nm"
+intensity = "1e14 W/cm2"
+n_cycles = 24
+envelope = "flat-top-sin2"
+ramp_cycles = 4
+cep = 1.5707963267948966
+ellipticity = 1
+helicity = -1
+angle = 90.0
+
+[calibrate]
+fit_param = "a3"
+fit_bracket = 10.0
+lmax = 1
+m = 0
+energy_tol = 1e-8
+overlap_tol = 1e-8
+m_degeneracy_tol = 1e-8
+
+[ground]
+
+[propagate]
+dt = 0.10000184325111984
+t_final = 2151.23965201809
+require_calibrated_bound_state = true
+bound_energy_tol = 1e-4
+propagation_precision = "c64"
+cn_cuda_graph = "step"
+progress_every = 1000
+
+[tsurff]
+enabled = false
+k_min = 0.02
+k_max = 5.0
+k_N = 2491
+theta_N = 1
+phi_N = 4096
+apply_half_hanning = false
+chunk_t = 512
+postpass_precision = "c64"
+
+[isurfv]
+postpass_precision = "c128"
+isurfv_energy_chunk_size = 1
+tau_p = 2151.23965201809
+
+[pmd]
+postpass_precision = "c64"
+polarization_plane = "5.0:1001"
+
+[combine]
+weights = [2, 2]

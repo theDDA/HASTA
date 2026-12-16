@@ -1,0 +1,31 @@
+{
+  "case": "lissajous",
+  "kind": "pmd",
+  "method": "isurfv",
+  "observable": "PMD dP/(dE dOmega) = k|a|^2 in the polarisation plane (theta=pi/2)",
+  "ntheta": 1,
+  "nphi": 120,
+  "nk": 500,
+  "k_range": [
+    0.0,
+    0.998
+  ],
+  "source_description": "Qprop v3.2 official example suite, src/lissajous case (H, XY-plane two-colour Lissajous field), do_all.sh single-process pipeline, tsurff-version=2 (i-SURFV formula), checked-in repository output.",
+  "source_files": [
+    {
+      "basename": "isurfv_polar.dat",
+      "sha256": "2a5504021d10ba9ffe76177b94b6f6d14963f82baa185d38160bf0045327561e",
+      "bytes": 8149929
+    }
+  ],
+  "params": {
+    "tsurff-version": "2",
+    "k-min-tsurff": "0.01",
+    "k-max-surff": "1.0",
+    "num-k-surff": "500",
+    "num-theta-surff": "1",
+    "num-phi-surff": "120",
+    "qprop-dim": "44"
+  },
+  "note": null
+}

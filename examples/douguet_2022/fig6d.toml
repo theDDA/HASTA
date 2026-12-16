@@ -1,0 +1,66 @@
+# Douguet and Bartschat, Phys. Rev. A 106, 053112 (2022), Fig. 6(d).
+# Ground state, propagation, and i-SURFC; untruncated Coulomb potential.
+
+[run]
+name = "db-fig6d"
+workdir = "work/fig6d"
+
+[grid]
+atom = "H"
+rmax = 900.0
+Nr = 4500
+lmax = 75
+m = 0
+
+[potential]
+initial_state = "1s"
+
+[numerics]
+radial_discretization = "qprop-numerov"
+propagator = "cn-bicgstab"
+bicgstab_tol = 1e-10
+bicgstab_maxiter = 200
+bicgstab_sync_batch_K = 1
+dtype = "complex128"
+
+[absorber]
+R_im = 880.0
+W_im = 20.0
+V_im_max = 100.0
+
+[surface]
+rl = 800.0
+
+[laser]
+omega = 0.057
+field = 0.07548510
+Ndur = 4
+envelope = "sin2"
+cep = 3.141592653589793
+polarisation = "elliptical"
+ellipticity = 0.6
+helicity = 1
+
+[ground]
+ground_state_method = "eigensolver"
+cn_cuda_graph = "off"
+progress_every = 500
+
+[propagate]
+dt = 0.10000573479572622
+t_final = 440.9252847143569
+allow_no_cutoff = true
+propagation_precision = "c128"
+cn_cuda_graph = "step"
+progress_every = 500
+
+[isurfc]
+nuclear_charge = 1.0
+k_min = 0.02
+k_max = 1.6
+k_N = 1000
+theta_N = 1
+phi_N = 720
+isurfc_energy_chunk_size = 8
+absorption_tol = 1e-3
+field_off_tol = 1e-6

@@ -1,0 +1,3 @@
+Attoclock angular cutoffs:12,18,24,40,64,100,150,200. The bundled benchmark uses24;12 and18 are intentionally smaller timing workloads, not validated spectra. Nr1270 and dr0.2 stay fixed.
+
+These are propagation timing workloads derived from the bundled Qprop examples, using complex128, BiCGSTAB tolerance 1e-10 and the conditional CUDA graph. Ground-state preparation runs separately. The measured propagation stage includes the usual norm and HHG diagnostics; surface recording and spectral postpasses are disabled. These sweeps do not establish observable convergence. Run each TOML through scripts/run.sh, or use scripts/run_scaling.py for three repetitions with compact retention.

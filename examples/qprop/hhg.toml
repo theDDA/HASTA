@@ -1,0 +1,48 @@
+# Qprop hhg benchmark; original workload parameters.
+
+[run]
+name = "hhg-h"
+workdir = "work/hhg"
+
+[grid]
+atom = "H"
+rmax = 366.4
+Nr = 1832
+lmax = 49
+m = 0
+
+[numerics]
+radial_discretization = "qprop-numerov"
+propagator = "cn-bicgstab"
+bicgstab_tol = 1e-10
+bicgstab_maxiter = 200
+bicgstab_sync_batch_K = 1
+dtype = "complex128"
+
+[absorber]
+R_im = 216.4
+W_im = 150.0
+V_im_max = 100.0
+
+[laser]
+omega = 0.057
+field = 0.0534
+Ndur = 10
+envelope = "flat-top-sin2"
+cep = 0.0
+
+[ground]
+ground_state_method = "eigensolver"
+cn_cuda_graph = "off"
+progress_every = 500
+
+[propagate]
+dt = 0.05
+propagation_precision = "c128"
+cn_cuda_graph = "step"
+hhg_postpulse_cycles = 0
+progress_every = 500
+
+[hhg]
+window = "none"
+time_range = "full"

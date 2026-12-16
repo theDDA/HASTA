@@ -1,0 +1,87 @@
+# Truncated t-SURFF+i-SURFV; numerical rationale and limitations: design.json.
+[run]
+name = "vortex-production"
+workdir = "../hasta/campaign/vortex/production"
+
+[grid]
+atom = "H"
+rmax = 500.0
+Nr = 5000
+lmax = 24
+m = 0
+
+[potential]
+initial_state = "1s"
+
+[numerics]
+radial_discretization = "qprop-numerov"
+propagator = "cn-bicgstab"
+bicgstab_tol = 1e-11
+bicgstab_maxiter = 200
+bicgstab_sync_batch_K = 1
+dtype = "complex128"
+
+[absorber]
+R_im = 350.0
+W_im = 150.0
+V_im_max = 100.0
+
+[surface]
+rl = 300.0
+cutoff_Rco = 135.0
+cutoff_smoothing = "qprop-linear"
+
+[laser]
+omega = 0.114
+field = 0.037759502115361644
+Ndur = 6
+envelope = "sin2"
+polarisation = "elliptical"
+ellipticity = 1.0
+helicity = -1
+delay = -6.005552622629579
+pulse_window = "composite"
+
+[laser.2]
+envelope = "sin2"
+wavelength = "239.80711894736842"
+intensity = "0.0014257800000000002 au"
+n_cycles = 10
+ellipticity = 1.0
+helicity = 1
+
+[ground]
+ground_state_method = "eigensolver"
+cn_cuda_graph = "off"
+progress_every = 500
+
+[propagate]
+dt = 0.049999543866991666
+t_final = 661.6939635357677
+propagation_precision = "c128"
+cn_cuda_graph = "step"
+progress_every = 500
+
+[tsurff]
+enabled = true
+k_min = 0.004
+k_max = 0.998
+k_N = 498
+k_scheme = "linspace"
+t_max = 661.6939635357677
+apply_half_hanning = false
+theta_N = 1
+phi_N = 120
+phi_scheme = "periodic"
+chunk_t = 1024
+chunk_k = 64
+
+[isurfv]
+tau_p = 661.6939635357677
+rmax = 1100.0
+Nr = 11000
+isurfv_imag_width_factor = 5.0
+isurfv_energy_chunk_size = 2
+
+[pmd]
+theta_N = 1

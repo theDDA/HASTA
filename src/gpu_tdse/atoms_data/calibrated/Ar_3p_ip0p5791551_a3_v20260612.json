@@ -1,0 +1,20 @@
+{
+  "Z_c": 1.0,
+  "a": [
+    16.039,
+    2.007,
+    -26.75078148258701,
+    4.525,
+    0.961,
+    0.443
+  ],
+  "atom": "Ar",
+  "occupancy": {
+    "0": 2,
+    "1": 4
+  },
+  "source": "Tong and Lin, J. Phys. B 38, 2593 (2005), doi:10.1088/0953-4075/38/15/001; NIST ASD Ar first ionization energy, 15.7596119 eV",
+  "state_label": "3p",
+  "target_ip_au": 0.5791550550763863,
+  "version": "calibrated:Ar:3p:ip0p5791551:a3:v20260612"
+}

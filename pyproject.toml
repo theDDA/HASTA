@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpu-tdse"
+version = "0.0.1"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+dependencies = [
+    "cupy-cuda12x>=14.0.1",
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "sympy>=1.12",
+    "matplotlib>=3.7",
+    "h5py>=3.10",
+    "numba>=0.59",
+]
+
+[project.scripts]
+gpu-tdse-ground = "gpu_tdse.cli.ground:main"
+gpu-tdse-propagate = "gpu_tdse.cli.propagate:main"
+gpu-tdse-tsurff = "gpu_tdse.cli.tsurff:main"
+gpu-tdse-pmd = "gpu_tdse.cli.pmd:main"
+gpu-tdse-pmd-combine = "gpu_tdse.cli.pmd_combine:main"
+gpu-tdse-isurfv = "gpu_tdse.cli.isurfv:main"
+gpu-tdse-isurfc = "gpu_tdse.cli.isurfc:main"
+gpu-tdse-hhg = "gpu_tdse.cli.hhg:main"
+gpu-tdse-calibrate-potential = "gpu_tdse.cli.calibrate_potential:main"
+gpu-tdse-config = "gpu_tdse.config.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"gpu_tdse.propagator.cuda" = ["*.cu"]
+"gpu_tdse" = ["atoms_data/tong_lin_2005/*.json", "atoms_data/calibrated/*.json"]

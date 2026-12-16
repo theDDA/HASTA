@@ -1,0 +1,31 @@
+{
+  "case": "attoclock",
+  "kind": "pmd",
+  "method": "isurfv",
+  "observable": "PMD dP/(dE dOmega) = k|a|^2 in the polarisation plane (theta=pi/2)",
+  "ntheta": 1,
+  "nphi": 120,
+  "nk": 200,
+  "k_range": [
+    0.0,
+    1.99
+  ],
+  "source_description": "Qprop v3.2 official example suite, src/attoclock case (H, 400 nm, I=2e14 W/cm^2 circular XY), do_all.sh single-process pipeline, tsurff-version=2 (i-SURFV formula), checked-in repository output.",
+  "source_files": [
+    {
+      "basename": "isurfv_polar.dat",
+      "sha256": "47a19ccfc7dd7c6046e83811da3707b02f0a1a75c79e79d18581350c7c04a439",
+      "bytes": 3260035
+    }
+  ],
+  "params": {
+    "tsurff-version": "2",
+    "k-min-tsurff": "0.1",
+    "k-max-surff": "2.0",
+    "num-k-surff": "200",
+    "num-theta-surff": "1",
+    "num-phi-surff": "120",
+    "qprop-dim": "44"
+  },
+  "note": null
+}

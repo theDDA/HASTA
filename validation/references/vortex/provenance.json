@@ -1,0 +1,50 @@
+{
+  "case": "vortex",
+  "kind": "pmd",
+  "method": "isurfv",
+  "observable": "PMD dP/(dE dOmega) = k|a|^2 in the polarisation plane (theta=pi/2)",
+  "ntheta": 1,
+  "nphi": 120,
+  "nk": 500,
+  "k_range": [
+    0.0,
+    0.998
+  ],
+  "source_description": "Qprop v3.2 upstream src/vortex example; imag_prop, real_prop, isurfv and four-rank tsurff_mpi; CPU run archived 2026-07-09, all stages exited successfully.",
+  "source_files": [
+    {
+      "basename": "tsurff_polar0.dat",
+      "sha256": "e97f58855a0100414760141e633190b49912daf9ee9a9799496f9e3e244dc1fe",
+      "bytes": 2062902
+    },
+    {
+      "basename": "tsurff_polar1.dat",
+      "sha256": "565228293b008948dc371611e2459b86b2cbd8d0c42fe0c5e4241f4b944aef01",
+      "bytes": 2054219
+    },
+    {
+      "basename": "tsurff_polar2.dat",
+      "sha256": "2e6ccaa8ccadeaaef8be5c1dd8540f42964d1aafc48fbf4fae7898760d318814",
+      "bytes": 2094771
+    },
+    {
+      "basename": "tsurff_polar3.dat",
+      "sha256": "d8b253edc35341c489339535694085cefdab7db8390647009a4e4a854b2c9ba6",
+      "bytes": 2136113
+    }
+  ],
+  "params": {
+    "tsurff-version": "2",
+    "k-min-tsurff": "0.01",
+    "k-max-surff": "1.0",
+    "num-k-surff": "500",
+    "num-theta-surff": "1",
+    "num-phi-surff": "120",
+    "omega-1": "0.114",
+    "omega-2": "0.190",
+    "num-cycles-1": "6.0",
+    "num-cycles-2": "10.0",
+    "qprop-dim": "44"
+  },
+  "note": "This Qprop variant uses tsurff_polar<rank>.dat filenames for both methods. The recorded tsurff-version=2 selects i-SURFV; the amplitude branch was checked in base/tsurffSpectrum.hh."
+}

@@ -1,0 +1,10 @@
+{
+  "atom": "Ne",
+  "state_label": null,
+  "Z_c": 1.0,
+  "a": [8.069, 2.148, -3.57, 1.986, 0.931, 0.602],
+  "target_ip_au": 0.793,
+  "occupancy": {"0": 2, "1": 4},
+  "version": "tong-lin-2005",
+  "source": "Tong and Lin, J. Phys. B 38, 2593 (2005), doi:10.1088/0953-4075/38/15/001"
+}

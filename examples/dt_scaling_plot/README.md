@@ -1,0 +1,3 @@
+Longwave and Lissajous timestep sweep:0.1,0.05,0.025,0.0125,0.00625a.u. Each family has a common physical endpoint divisible by every timestep. Longwave uses Nr2764/rmax552.8, padding the bundled box by one dr=0.2 cell so the unchanged absorber fits.
+
+These are propagation timing workloads derived from the bundled Qprop examples, using complex128, BiCGSTAB tolerance 1e-10 and the conditional CUDA graph. Ground-state preparation runs separately. The measured propagation stage includes the usual norm and HHG diagnostics; surface recording and spectral postpasses are disabled. These sweeps do not establish observable convergence. Run each TOML through scripts/run.sh, or use scripts/run_scaling.py for three repetitions with compact retention.

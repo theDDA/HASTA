@@ -1,0 +1,10 @@
+{
+  "atom": "He",
+  "state_label": null,
+  "Z_c": 1.0,
+  "a": [1.231, 0.662, -1.325, 1.236, -0.231, 0.48],
+  "target_ip_au": 0.904,
+  "occupancy": {"0": 2},
+  "version": "tong-lin-2005",
+  "source": "Tong and Lin, J. Phys. B 38, 2593 (2005), doi:10.1088/0953-4075/38/15/001"
+}

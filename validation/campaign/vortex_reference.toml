@@ -1,0 +1,80 @@
+# Full-Coulomb i-SURFC; numerical rationale and limitations: design.json.
+[run]
+name = "vortex-reference"
+workdir = "../hasta/campaign/vortex/reference"
+
+[grid]
+atom = "H"
+rmax = 800.0
+Nr = 8000
+lmax = 36
+m = 0
+
+[potential]
+initial_state = "1s"
+
+[numerics]
+radial_discretization = "qprop-numerov"
+propagator = "cn-bicgstab"
+bicgstab_tol = 1e-11
+bicgstab_maxiter = 200
+bicgstab_sync_batch_K = 1
+dtype = "complex128"
+
+[absorber]
+R_im = 780.0
+W_im = 20.0
+V_im_max = 100.0
+
+[surface]
+rl = 750.0
+
+[laser]
+omega = 0.114
+field = 0.037759502115361644
+Ndur = 6
+envelope = "sin2"
+polarisation = "elliptical"
+ellipticity = 1.0
+helicity = -1
+delay = -6.005552622629579
+pulse_window = "composite"
+
+[laser.2]
+envelope = "sin2"
+wavelength = "239.80711894736842"
+intensity = "0.0014257800000000002 au"
+n_cycles = 10
+ellipticity = 1.0
+helicity = 1
+
+[ground]
+ground_state_method = "eigensolver"
+cn_cuda_graph = "off"
+progress_every = 500
+
+[propagate]
+dt = 0.049999543866991666
+t_final = 661.6939635357677
+propagation_precision = "c128"
+cn_cuda_graph = "step"
+progress_every = 500
+allow_no_cutoff = true
+
+[isurfc]
+tau_p = 661.6939635357677
+rmax = 1530.0
+Nr = 15300
+R_im = 780.0
+W_im = 750.0
+isurfc_imag_width_factor = 1.0
+nuclear_charge = 1.0
+k_min = 0.004
+k_max = 0.998
+k_N = 498
+theta_N = 1
+phi_N = 120
+isurfc_energy_chunk_size = 2
+save_partial_waves = true
+max_absorbed_frac = 0.001
+field_off_tol = 1e-08

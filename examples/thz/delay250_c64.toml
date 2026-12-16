@@ -1,0 +1,98 @@
+# Fixed-grid precision diagnostic; not convergence-certified.
+[env]
+# Retain the recorded under-resolved angular grid.
+GPU_TDSE_SCHEME1_ALLOW_UNDERTHETA = "1"
+
+[run]
+name = "thz-delay250-c64"
+workdir = "work/delay250_c64"
+
+[grid]
+atom = "Ar"
+rmax = 400.0
+Nr = 6000
+lmax = 800
+m = 0
+
+[potential]
+initial_state = "3p"
+
+[numerics]
+radial_discretization = "qprop-numerov"
+propagator = "cn-bicgstab"
+bicgstab_tol = 1e-10
+bicgstab_maxiter = 200
+bicgstab_sync_batch_K = 1
+dtype = "complex128"
+
+[surface]
+rl = 240.0
+cutoff_Rco = 50.0
+cutoff_smoothing = "cosine"
+
+[absorber]
+R_im = 280.0
+W_im = 120.0
+V_im_max = 100.0
+
+[laser]
+omega = 0.05695419066
+field = 0.05338025205
+Ndur = 6
+envelope = "sin2-E"
+cep = 0.0
+delay = 250.0
+laser_start_tl = 250.0
+pulse_window = "composite"
+
+[laser.2]
+envelope = "sin2-E"
+wavelength = "300000 nm"
+field = "0.732 MV/cm"
+n_cycles = 2
+cep = 0.0
+
+[calibrate]
+ground_state_method = "eigensolver"
+fit_param = "a3"
+fit_bracket = 5.0
+lmax = 1
+m = 0
+energy_tol = 1e-8
+overlap_tol = 1e-8
+m_degeneracy_tol = 1e-8
+
+[ground]
+ground_state_method = "eigensolver"
+cn_cuda_graph = "off"
+
+[propagate]
+dt = 0.1
+t_final = 82740.0
+snapshot_at = 82740.0
+propagation_precision = "c64"
+cn_cuda_graph = "step"
+progress_every = 2000
+# The recorded extraction surface lies inside the THz excursion.
+allow_rl_le_alpha = true
+require_calibrated_bound_state = true
+bound_energy_tol = 1e-4
+
+[tsurff]
+k_min = 0.02
+k_max = 4.0
+k_N = 1280
+k_scheme = "linspace"
+n_theta = 4096
+pmd_from_b_direct = true
+apply_half_hanning = false
+t_max = 82740.0
+postpass_precision = "c64"
+
+[isurfv]
+tau_p = 82740.0
+rmax = 880.0
+Nr = 13200
+isurfv_imag_width_factor = 5.0
+isurfv_energy_chunk_size = 1
+postpass_precision = "c64"

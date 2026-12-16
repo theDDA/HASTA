@@ -1,0 +1,47 @@
+{
+  "case": "longwave",
+  "kind": "pmd",
+  "method": "isurfv",
+  "observable": "PMD dP/(dE dOmega) = k|a|^2",
+  "ntheta": 301,
+  "nphi": 1,
+  "nk": 1700,
+  "k_range": [
+    0.0,
+    1.6989999999999998
+  ],
+  "source_description": "Qprop v3.2 official example suite, src/long-wavelength case, do_all.sh full pipeline (imag_prop+real_prop+isurfv+tsurff_mpi -np 4), tsurff-version=2 (i-SURFV formula per the 2019 Qprop paper), local CPU run archived 2026-06-17.",
+  "source_files": [
+    {
+      "basename": "isurfv_polar_0.dat",
+      "sha256": "5d0383128f493f9971b54204346ccf349406f202a63046684af64f62daccfefe",
+      "bytes": 15449064
+    },
+    {
+      "basename": "isurfv_polar_1.dat",
+      "sha256": "b25297801458b2ca842b707f3bd82f0a9adc21c65a4e8022a58dc230c2454445",
+      "bytes": 15677136
+    },
+    {
+      "basename": "isurfv_polar_2.dat",
+      "sha256": "2b1b3a9d6226eccd3b7e903997405e08716d7e21fb98d94d076314db41278128",
+      "bytes": 15623619
+    },
+    {
+      "basename": "isurfv_polar_3.dat",
+      "sha256": "70b01f79c0f692dd255e77f6649df3aa20411c0d14c00aa8ac1f8013c70c69bd",
+      "bytes": 15249784
+    }
+  ],
+  "params": {
+    "tsurff-version": "2",
+    "k-min-tsurff": "0.1",
+    "k-max-surff": "1.7",
+    "num-k-surff": "1700",
+    "delta-r": "0.2",
+    "pot-cutoff": "100.0",
+    "qprop-dim": "34",
+    "omega": "0.0228"
+  },
+  "note": null
+}

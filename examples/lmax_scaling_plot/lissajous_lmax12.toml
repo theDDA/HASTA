@@ -1,0 +1,58 @@
+# Propagation timing workload; not a convergence claim.
+[run]
+name = "lissajous_lmax12"
+workdir = "work/lmax_scaling_plot/lissajous_lmax12"
+
+[grid]
+atom = "H"
+rmax = 454.0
+Nr = 2270
+lmax = 12
+m = 0
+
+[numerics]
+radial_discretization = "qprop-numerov"
+propagator = "cn-bicgstab"
+bicgstab_tol = 1e-10
+bicgstab_maxiter = 200
+bicgstab_sync_batch_K = 1
+dtype = "complex128"
+
+[absorber]
+R_im = 304.0
+W_im = 150.0
+V_im_max = 100.0
+
+[surface]
+cutoff_Rco = 25.0
+cutoff_smoothing = "qprop-linear"
+
+[laser]
+omega = 0.114
+field = 0.0534
+Ndur = 8
+envelope = "sin2"
+polarisation = "elliptical"
+ellipticity = 0.0
+helicity = 0
+
+[laser.2]
+envelope = "sin2"
+wavelength = "199.83926578947367"
+intensity = "0.0028515600000000004 au"
+n_cycles = 16
+ellipticity = 0.0
+helicity = 0
+angle = 90
+
+[ground]
+ground_state_method = "eigensolver"
+cn_cuda_graph = "off"
+progress_every = 500
+
+[propagate]
+dt = 0.05
+propagation_precision = "c128"
+cn_cuda_graph = "step"
+progress_every = 2000
+t_final = 441.0

@@ -1,0 +1,71 @@
+# Fixed five-case campaign: 12 PMD runs plus one HHG parity run.
+# Qprop results are bundled data; no Qprop process or convergence scan is launched.
+schema_version = 1
+
+[cases.longwave]
+observable = "pmd"
+reference_status = "selected high-resolution reference; independent convergence certification not established"
+design_notes = ["Field copied unchanged from qprop_longwave.toml. A_peak=2.30273481, alpha_max=105.6581237, tau_p=1653.469817678838; drift bound A_peak*tau_p=3807.502507 au.", "Production: Rl=3200, Rco=1440, rmax=3400, lmax=149; reference: R0=5000, rmax=5500, lmax=224. Both dr=0.1, c128; reference matches the production timestep.", "No per-knob convergence scan is part of this campaign; method/Hamiltonian differences must not be presented as a strict error bound."]
+low_k_max = 0.15
+
+[cases.longwave.runs.parity]
+deck = "qprop_longwave.toml"
+
+[cases.longwave.runs.production]
+deck = "campaign/longwave_production.toml"
+
+[cases.longwave.runs.reference]
+deck = "campaign/longwave_reference.toml"
+
+[cases.hhg]
+observable = "hhg"
+reference_status = "not applicable: HHG parity only"
+design_notes = ["Native Qprop acceleration versus the unchanged HASTA parity workload.", "Headline statistics: 2*omega0 < omega < Ip+3.17*Up, with identical sampling, window and FFT; no amplitude fit."]
+
+[cases.hhg.runs.parity]
+deck = "qprop_hhg.toml"
+
+[cases.attoclock]
+observable = "pmd"
+reference_status = "selected high-resolution reference; independent convergence certification not established"
+design_notes = ["Field copied unchanged from qprop_attoclock.toml. A_peak=0.4684210526, alpha_max=5.478605423, tau_p=110.2313211785892; drift bound A_peak*tau_p=51.6346715 au.", "Production: Rl=200, Rco=90, rmax=400, lmax=32; reference: R0=400, rmax=500, lmax=48. Both dr=0.1, c128; reference matches the production timestep.", "No per-knob convergence scan is part of this campaign; method/Hamiltonian differences must not be presented as a strict error bound.", "Earlier same-frequency circular-field work found R0=50 inadequate and R0>=100 much less sensitive. R0=400 here exceeds that scale, but the changed radial/angular/time settings remain a new fixed calculation."]
+low_k_max = 0.15
+
+[cases.attoclock.runs.parity]
+deck = "qprop_attoclock.toml"
+
+[cases.attoclock.runs.production]
+deck = "campaign/attoclock_production.toml"
+
+[cases.attoclock.runs.reference]
+deck = "campaign/attoclock_reference.toml"
+
+[cases.vortex]
+observable = "pmd"
+reference_status = "selected high-resolution reference; independent convergence certification not established"
+design_notes = ["Field copied unchanged from qprop_vortex.toml. A_peak=0.2342104026, alpha_max=2.113114623, tau_p=661.6939635357677; drift bound A_peak*tau_p=154.9756096 au.", "Production: Rl=300, Rco=135, rmax=500, lmax=24; reference: R0=750, rmax=800, lmax=36. Both dr=0.1, c128; reference matches the production timestep.", "No per-knob convergence scan is part of this campaign; method/Hamiltonian differences must not be presented as a strict error bound.", "The earlier full-Coulomb diagnostic completed with R0=750, rmax=800, dr=0.2 and lmax=24. This reference retains that box, halves dr and raises lmax to 36; that is supporting provenance, not a new convergence scan."]
+low_k_max = 0.15
+
+[cases.vortex.runs.parity]
+deck = "qprop_vortex.toml"
+
+[cases.vortex.runs.production]
+deck = "campaign/vortex_production.toml"
+
+[cases.vortex.runs.reference]
+deck = "campaign/vortex_reference.toml"
+
+[cases.lissajous]
+observable = "pmd"
+reference_status = "selected high-resolution reference; independent convergence certification not established"
+design_notes = ["Field copied unchanged from qprop_lissajous.toml. A_peak=0.4646517985, alpha_max=4.299617764, tau_p=440.9252847143569; drift bound A_peak*tau_p=204.8767266 au.", "Production: Rl=350, Rco=157.5, rmax=550, lmax=24; reference: R0=700, rmax=800, lmax=36. Both dr=0.1, c128; reference matches the production timestep.", "No per-knob convergence scan is part of this campaign; method/Hamiltonian differences must not be presented as a strict error bound."]
+low_k_max = 0.15
+
+[cases.lissajous.runs.parity]
+deck = "qprop_lissajous.toml"
+
+[cases.lissajous.runs.production]
+deck = "campaign/lissajous_production.toml"
+
+[cases.lissajous.runs.reference]
+deck = "campaign/lissajous_reference.toml"

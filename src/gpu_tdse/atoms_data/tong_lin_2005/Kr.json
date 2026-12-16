@@ -1,0 +1,10 @@
+{
+  "atom": "Kr",
+  "state_label": null,
+  "Z_c": 1.0,
+  "a": [12.454, 1.457, -36.542, 5.651, 2.916, 0.222],
+  "target_ip_au": 0.5145,
+  "occupancy": {"0": 2, "1": 4},
+  "version": "tong-lin-2005",
+  "source": "Tong and Lin, J. Phys. B 38, 2593 (2005), doi:10.1088/0953-4075/38/15/001"
+}

@@ -1,0 +1,86 @@
+# Truncated t-SURFF+i-SURFV; numerical rationale and limitations: design.json.
+[run]
+name = "lissajous-production"
+workdir = "../hasta/campaign/lissajous/production"
+
+[grid]
+atom = "H"
+rmax = 550.0
+Nr = 5500
+lmax = 24
+m = 0
+
+[potential]
+initial_state = "1s"
+
+[numerics]
+radial_discretization = "qprop-numerov"
+propagator = "cn-bicgstab"
+bicgstab_tol = 1e-11
+bicgstab_maxiter = 200
+bicgstab_sync_batch_K = 1
+dtype = "complex128"
+
+[absorber]
+R_im = 400.0
+W_im = 150.0
+V_im_max = 100.0
+
+[surface]
+rl = 350.0
+cutoff_Rco = 157.5
+cutoff_smoothing = "qprop-linear"
+
+[laser]
+omega = 0.114
+field = 0.0534
+Ndur = 8
+envelope = "sin2"
+polarisation = "elliptical"
+ellipticity = 0.0
+helicity = 0
+
+[laser.2]
+envelope = "sin2"
+wavelength = "199.83926578947367"
+intensity = "0.0028515600000000004 au"
+n_cycles = 16
+ellipticity = 0.0
+helicity = 0
+angle = 90
+
+[ground]
+ground_state_method = "eigensolver"
+cn_cuda_graph = "off"
+progress_every = 500
+
+[propagate]
+dt = 0.0499971974956749
+t_final = 440.9252847143569
+propagation_precision = "c128"
+cn_cuda_graph = "step"
+progress_every = 500
+
+[tsurff]
+enabled = true
+k_min = 0.004
+k_max = 0.998
+k_N = 498
+k_scheme = "linspace"
+t_max = 440.9252847143569
+apply_half_hanning = false
+theta_N = 1
+phi_N = 120
+phi_scheme = "periodic"
+chunk_t = 1024
+chunk_k = 64
+
+[isurfv]
+tau_p = 440.9252847143569
+rmax = 1150.0
+Nr = 11500
+isurfv_imag_width_factor = 5.0
+isurfv_energy_chunk_size = 2
+
+[pmd]
+theta_N = 1

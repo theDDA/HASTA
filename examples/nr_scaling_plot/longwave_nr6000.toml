@@ -1,0 +1,46 @@
+# Propagation timing workload; not a convergence claim.
+[run]
+name = "longwave_nr6000"
+workdir = "work/nr_scaling_plot/longwave_nr6000"
+
+[grid]
+atom = "H"
+rmax = 552.8
+Nr = 6000
+lmax = 149
+m = 0
+
+[numerics]
+radial_discretization = "qprop-numerov"
+propagator = "cn-bicgstab"
+bicgstab_tol = 1e-10
+bicgstab_maxiter = 200
+bicgstab_sync_batch_K = 1
+dtype = "complex128"
+
+[absorber]
+R_im = 402.8
+W_im = 150.0
+V_im_max = 100.0
+
+[surface]
+cutoff_Rco = 100.0
+cutoff_smoothing = "qprop-linear"
+
+[laser]
+omega = 0.0228
+field = 0.0534
+Ndur = 6
+envelope = "sin2"
+
+[ground]
+ground_state_method = "eigensolver"
+cn_cuda_graph = "off"
+progress_every = 500
+
+[propagate]
+dt = 0.05
+propagation_precision = "c128"
+cn_cuda_graph = "step"
+progress_every = 2000
+t_final = 1653.5

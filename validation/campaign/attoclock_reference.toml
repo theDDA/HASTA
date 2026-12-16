@@ -1,0 +1,70 @@
+# Full-Coulomb i-SURFC; numerical rationale and limitations: design.json.
+[run]
+name = "attoclock-reference"
+workdir = "../hasta/campaign/attoclock/reference"
+
+[grid]
+atom = "H"
+rmax = 500.0
+Nr = 5000
+lmax = 48
+m = 0
+
+[potential]
+initial_state = "1s"
+
+[numerics]
+radial_discretization = "qprop-numerov"
+propagator = "cn-bicgstab"
+bicgstab_tol = 1e-11
+bicgstab_maxiter = 200
+bicgstab_sync_batch_K = 1
+dtype = "complex128"
+
+[absorber]
+R_im = 480.0
+W_im = 20.0
+V_im_max = 100.0
+
+[surface]
+rl = 400.0
+
+[laser]
+omega = 0.114
+field = 0.07551900423072329
+Ndur = 2
+envelope = "sin2"
+polarisation = "elliptical"
+ellipticity = 1.0
+helicity = -1
+
+[ground]
+ground_state_method = "eigensolver"
+cn_cuda_graph = "off"
+progress_every = 500
+
+[propagate]
+dt = 0.049991528879178786
+t_final = 110.23132117858923
+propagation_precision = "c128"
+cn_cuda_graph = "step"
+progress_every = 500
+allow_no_cutoff = true
+
+[isurfc]
+tau_p = 110.23132117858923
+rmax = 1230.0
+Nr = 12300
+R_im = 480.0
+W_im = 750.0
+isurfc_imag_width_factor = 1.0
+nuclear_charge = 1.0
+k_min = 0.004
+k_max = 1.99
+k_N = 994
+theta_N = 1
+phi_N = 120
+isurfc_energy_chunk_size = 1
+save_partial_waves = true
+max_absorbed_frac = 0.001
+field_off_tol = 1e-08
